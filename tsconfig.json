@@ -16,6 +16,9 @@
   },
   "include": [
     "uno.config.ts",
+    "middleware.ts",
+    "edge/**/*.ts",
+    "netlify/edge-functions/**/*.ts",
     "docs/.vitepress/**/*.ts",
     "docs/.vitepress/**/*.d.ts",
     "docs/auto-imports.d.ts",

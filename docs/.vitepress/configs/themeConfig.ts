@@ -82,7 +82,7 @@ export const themeConfig = {
   footer: {
     message:
       "Powered by <a href='https://vitepress.dev' target='_blank'>VitePress</a> and <a href='https://github.com/mark9804/blog/tree/master/docs/.vitepress/theme/components/ElysiumUI' target='_blank'>Elysium UI</a>.<br>This site uses Microsoft Clarity to see how you use our website. By using our site, you agree that we and Microsoft can collect and use this data.",
-    copyright: `© 2020 - ${new Date().getFullYear()} Mark Chen. Original content licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en' target='_blank'>CC-BY-NC-SA 4.0</a>.`,
+    copyright: `© 2020 - ${new Date().getFullYear()} Mark Chen. Code licensed under <a href='https://github.com/mark9804/blog/blob/master/LICENSE' target='_blank'>MITNC-1.0</a>; original content licensed under <a href='https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en' target='_blank'>CC-BY-NC-SA 4.0</a> (<a href='https://github.com/mark9804/blog/blob/master/LICENSE' target='_blank'>excluding Anthropic</a>).`,
   },
 
   socialLinks: [

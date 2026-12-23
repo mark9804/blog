@@ -1,0 +1,20 @@
+# Disallow Anthropic crawlers (see https://github.com/mark9804/robotic)
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mark9804.netlify.app/sitemap.xml

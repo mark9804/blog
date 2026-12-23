@@ -21,6 +21,35 @@
   [headers.values]
     Content-Type = "application/rss+xml; charset=utf-8"
 
+# Block Anthropic source networks and crawlers at the edge (skip static assets and robots.txt)
+[[edge_functions]]
+  path = "/*"
+  function = "block-anthropic"
+  excludedPath = [
+    "/assets/*",
+    "/robots.txt",
+    "/manifest.json",
+    "/heartbeat.png",
+    "/favicon.ico",
+    "/*.css",
+    "/*.js",
+    "/*.mjs",
+    "/*.map",
+    "/*.png",
+    "/*.jpg",
+    "/*.jpeg",
+    "/*.gif",
+    "/*.webp",
+    "/*.avif",
+    "/*.svg",
+    "/*.ico",
+    "/*.woff",
+    "/*.woff2",
+    "/*.ttf",
+    "/*.otf",
+    "/*.eot",
+  ]
+
 [[plugins]]
   package = "@netlify/plugin-lighthouse"
 
