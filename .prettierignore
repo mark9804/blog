@@ -89,3 +89,6 @@ docs/components.d.ts
 # RSS
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+
+# Blog markdown posts contain LaTeX math ($...$), which Prettier's CommonMark parser corrupts
+docs/**/*.md

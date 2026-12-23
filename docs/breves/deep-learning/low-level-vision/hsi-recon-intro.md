@@ -56,7 +56,7 @@ SCI 是一系列成像系统的统称，而在这一系列系统当中，上图�
 可能有人会提出两个疑问：
 
 1. 为什么不直接在 $F$ 上进行 dispersion，而是要先经历一步 modulation 呢？这不是人为地增加计算复杂度和引入导致质量退化的变量了吗？
-2. 为什么 $M^_$ 是二维掩膜（$M^_ \in \mathbb{R}^{H \times W}$），它能不能是三维的（$M^* \in \mathbb{R}^{H \times W \times N_{\lambda}}$）？
+2. 为什么 $M^*$ 是二维掩膜（$M^* \in \mathbb{R}^{H \times W}$），它能不能是三维的（$M^* \in \mathbb{R}^{H \times W \times N_{\lambda}}$）？
 
 我们一个一个回答。
 
