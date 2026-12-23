@@ -2,7 +2,7 @@
   "name": "@mark9804/blog",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9",
   "scripts": {
     "dev": "vitepress dev docs --host",
     "build": "vitepress build docs",
@@ -12,10 +12,6 @@
   },
   "lint-staged": {
     "**/*.{ts,js,vue}": [
-      "prettier --config .prettierrc.json --write",
-      "git add"
-    ],
-    "*.md": [
       "prettier --config .prettierrc.json --write",
       "git add"
     ]
