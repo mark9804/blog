@@ -2,10 +2,11 @@ import {
   createBlockedResponse,
   extractClientIp,
   isAnthropicRequest,
-} from "./edge/block-anthropic.ts";
+} from "./edge/block-anthropic.js";
 
-// Skip static assets and /robots.txt to minimize edge invocations and let crawlers read robots.txt
+// Skip static assets and /robots.txt to minimize invocations and let crawlers read robots.txt
 export const config = {
+  runtime: "nodejs",
   matcher: [
     "/((?!assets/|robots\\.txt$|manifest\\.json$|heartbeat\\.png$|favicon\\.ico$|.*\\.(?:css|js|mjs|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf|eot)$).*)",
   ],

@@ -1,7 +1,7 @@
 import {
   createBlockedResponse,
   isAnthropicRequest,
-} from "../../edge/block-anthropic.ts";
+} from "../../edge/block-anthropic.js";
 
 interface NetlifyEdgeContext {
   ip?: string;

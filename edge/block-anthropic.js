@@ -1,6 +1,6 @@
 // Anthropic source network prefixes synced from https://github.com/mark9804/robotic/blob/main/data/ips.txt
 // Snapshot date: 2026-12-20 (ASNs: 4167, 60808, 399358, 400243, 401551 + published crawlers & services)
-export const ANTHROPIC_CIDRS = [
+export const ANTHROPIC_CIDRS = Object.freeze([
   "34.152.124.140/32",
   "34.153.21.190/32",
   "34.162.27.34/32",
@@ -20,27 +20,17 @@ export const ANTHROPIC_CIDRS = [
   "216.73.216.0/22",
   "2607:6bc0::/48",
   "2607:6bc0:11::/48",
-] as const;
+]);
 
 export const ANTHROPIC_UA_PATTERN =
   /\b(?:ClaudeBot|Claude-User|Claude-SearchBot|Claude-Web|anthropic-ai)\b/i;
-
-interface IPv4Rule {
-  readonly network: number;
-  readonly mask: number;
-}
-
-interface IPv6Rule {
-  readonly network: bigint;
-  readonly mask: bigint;
-}
 
 const IPV4_OCTET_RE = /^\d{1,3}$/;
 const IPV6_GROUP_RE = /^[0-9a-fA-F]{1,4}$/;
 const IPV6_ALL_ONES = (1n << 128n) - 1n;
 const IPV4_MAPPED_PREFIX = 0xffffn;
 
-function normalizeIp(raw: string | null | undefined): string | null {
+function normalizeIp(raw) {
   if (!raw) return null;
   let ip = raw.trim();
   if (!ip) return null;
@@ -69,7 +59,7 @@ function normalizeIp(raw: string | null | undefined): string | null {
   return ip || null;
 }
 
-export function parseIPv4(ip: string): number | null {
+export function parseIPv4(ip) {
   const parts = ip.split(".");
   if (parts.length !== 4) return null;
 
@@ -83,7 +73,7 @@ export function parseIPv4(ip: string): number | null {
   return value;
 }
 
-export function parseIPv6(ip: string): bigint | null {
+export function parseIPv6(ip) {
   if (!ip) return null;
 
   // Convert IPv4-embedded suffix (e.g. "::ffff:216.73.216.5") into two 16-bit hex groups
@@ -101,13 +91,13 @@ export function parseIPv6(ip: string): bigint | null {
   const halves = normalized.split("::");
   if (halves.length > 2) return null;
 
-  let groups: string[];
+  let groups;
   if (halves.length === 2) {
     const left = halves[0] ? halves[0].split(":") : [];
     const right = halves[1] ? halves[1].split(":") : [];
     const missing = 8 - left.length - right.length;
     if (missing < 1) return null;
-    groups = [...left, ...Array<string>(missing).fill("0"), ...right];
+    groups = [...left, ...Array(missing).fill("0"), ...right];
   } else {
     groups = normalized.split(":");
     if (groups.length !== 8) return null;
@@ -121,8 +111,8 @@ export function parseIPv6(ip: string): bigint | null {
   return value;
 }
 
-const IPV4_RULES: IPv4Rule[] = [];
-const IPV6_RULES: IPv6Rule[] = [];
+const IPV4_RULES = [];
+const IPV6_RULES = [];
 
 // Pre-parse CIDR prefixes once at module load for O(n) zero-allocation checks per request
 for (const cidr of ANTHROPIC_CIDRS) {
@@ -151,14 +141,14 @@ for (const cidr of ANTHROPIC_CIDRS) {
   }
 }
 
-function matchesIPv4(ipInt: number): boolean {
+function matchesIPv4(ipInt) {
   for (const rule of IPV4_RULES) {
     if ((ipInt & rule.mask) >>> 0 === rule.network) return true;
   }
   return false;
 }
 
-export function isAnthropicIp(rawIp: string | null | undefined): boolean {
+export function isAnthropicIp(rawIp) {
   const ip = normalizeIp(rawIp);
   if (!ip) return false;
 
@@ -182,20 +172,15 @@ export function isAnthropicIp(rawIp: string | null | undefined): boolean {
   return false;
 }
 
-export function isAnthropicUserAgent(
-  userAgent: string | null | undefined
-): boolean {
+export function isAnthropicUserAgent(userAgent) {
   return Boolean(userAgent && ANTHROPIC_UA_PATTERN.test(userAgent));
 }
 
-export function isAnthropicRequest(
-  ip: string | null | undefined,
-  userAgent: string | null | undefined
-): boolean {
+export function isAnthropicRequest(ip, userAgent) {
   return isAnthropicUserAgent(userAgent) || isAnthropicIp(ip);
 }
 
-export function extractClientIp(headers: Headers): string | null {
+export function extractClientIp(headers) {
   const raw =
     headers.get("x-vercel-forwarded-for") ??
     headers.get("x-real-ip") ??
@@ -204,7 +189,7 @@ export function extractClientIp(headers: Headers): string | null {
   return raw.split(",")[0]?.trim() || null;
 }
 
-export function createBlockedResponse(): Response {
+export function createBlockedResponse() {
   return new Response("Forbidden\n", {
     status: 403,
     headers: {
